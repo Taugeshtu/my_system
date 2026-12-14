@@ -31,6 +31,14 @@ def build_index(target_dir, output_file=None):
     dir_name = os.path.basename(target_dir)
     if output_file is None:
         output_file = os.path.join(target_dir, "index.md")
+
+    print(
+        f"regenerate_index: scans direct subfolders of {target_dir} "
+        "(ignoring dotfiles and _archive/_tools/_live/_proposal) and builds "
+        f"{os.path.basename(output_file)} strictly from folders containing a card.md "
+        "(# Title, - [[Tags]], overview). Folders without card.md are skipped — "
+        "add a card.md to include a folder in the index.\n"
+    )
         
     items = []
     for entry in sorted(os.listdir(target_dir)):

@@ -4,6 +4,13 @@ import os
 WORK_DIR, PROJECTS_DIR = os.path.expanduser('~/05_WORK'), os.path.expanduser('~/10_PROJECTS')
 EXCLUDES = {'.git', 'node_modules', 'target', 'build', 'dist', 'bin', 'obj', 'venv', '.venv', 'Library', 'Temp', 'Logs', '_archive'}
 
+print(
+    "regenerate_work: prunes broken/archived symlinks in ~/05_WORK, then walks "
+    "~/10_PROJECTS (ignoring _archive and gitignored/build dirs) to symlink each "
+    "project's work/todo dir or work.md/todo.md file into ~/05_WORK. A folder "
+    "only counts as a project if it has .git or .project-root — drop an empty "
+    ".project-root file in non-git projects to pick them up.\n"
+)
 print("Scan started...")
 for f in os.scandir(WORK_DIR):
     if f.is_symlink():
